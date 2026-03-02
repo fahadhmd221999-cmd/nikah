@@ -1,0 +1,137 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Heart } from "lucide-react";
+import { useEffect, useState } from "react";
+
+export default function NikahSaveTheDate() {
+  const weddingDate = new Date("2026-03-27T00:00:00");
+  const [timeLeft, setTimeLeft] = useState({});
+  const [showChat, setShowChat] = useState(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date();
+      const difference = weddingDate - now;
+
+      if (difference > 0) {
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((difference / 1000 / 60) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+        setTimeLeft({ days, hours, minutes, seconds });
+      }
+    }, 1000);
+
+    setTimeout(() => setShowChat(true), 1500);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-emerald-50 flex items-center justify-center p-6">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="w-full max-w-2xl"
+      >
+        <Card className="rounded-2xl shadow-xl border-none">
+          <CardContent className="p-10 text-center space-y-8">
+
+            {/* Names with Heart */}
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", delay: 0.3 }}
+              className="flex items-center justify-center gap-4"
+            >
+              <span className="text-3xl md:text-4xl font-semibold text-gray-800">
+                Fahad
+              </span>
+
+              <div className="relative flex items-center justify-center">
+                <Heart className="w-12 h-12 text-rose-500 fill-rose-500" />
+                <span className="absolute text-white font-bold text-lg">
+                  F ♥ I
+                </span>
+              </div>
+
+              <span className="text-3xl md:text-4xl font-semibold text-gray-800">
+                Ilma
+              </span>
+            </motion.div>
+
+            <h1 className="text-4xl md:text-5xl font-semibold text-gray-800">
+              Our Nikah Countdown
+            </h1>
+
+            <p className="text-emerald-600 text-lg">
+              27 • 03 • 2026
+            </p>
+
+            {/* Countdown */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4"
+            >
+              {Object.entries(timeLeft).map(([label, value]) => (
+                <div
+                  key={label}
+                  className="bg-white rounded-2xl shadow-md p-4"
+                >
+                  <p className="text-3xl font-bold text-gray-800">
+                    {value}
+                  </p>
+                  <p className="text-sm text-gray-500 capitalize">
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* Chat Animation */}
+            {showChat && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="pt-8 space-y-3 text-left"
+              >
+                <div className="bg-gray-100 p-3 rounded-2xl max-w-xs">
+                  <p className="text-sm text-gray-700">
+                    Our families introduced us…
+                  </p>
+                </div>
+
+                <div className="bg-rose-100 p-3 rounded-2xl max-w-xs ml-auto">
+                  <p className="text-sm text-gray-700">
+                    And that one "Assalamu Alaikum" changed everything.
+                  </p>
+                </div>
+
+                <div className="bg-gray-100 p-3 rounded-2xl max-w-xs">
+                  <p className="text-sm text-gray-700">
+                    From arranged…
+                  </p>
+                </div>
+
+                <div className="bg-rose-100 p-3 rounded-2xl max-w-xs ml-auto">
+                  <p className="text-sm text-gray-700">
+                    To perfectly written. ❤️
+                  </p>
+                </div>
+              </motion.div>
+            )}
+
+            <p className="text-gray-600 text-lg pt-6">
+              Counting down to the day we say “Qubool Hai” and begin forever.
+            </p>
+
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
